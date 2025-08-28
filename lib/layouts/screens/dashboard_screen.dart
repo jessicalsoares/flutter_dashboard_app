@@ -151,38 +151,43 @@ class _DashboardScreenState extends State<DashboardScreen> {
       },
       child: SingleChildScrollView(
         controller: _pageScrollController,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 20, top: 20, bottom: 10),
-              child: Text(
-                "Recent Photos",
-                style: GoogleFonts.poppins(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+        child: Center( 
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1200), 
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 20, top: 20, bottom: 10),
+                  child: Text(
+                    "Recent Photos",
+                    style: GoogleFonts.poppins(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            PicturesCarousel(
-              pictures: pictures,
-              hasReachedMax: hasReachedMaxPictures,
-              controller: _picturesScrollController,
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 20, top: 24, bottom: 10),
-              child: Text(
-                "Latest Posts",
-                style: GoogleFonts.poppins(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                PicturesCarousel(
+                  pictures: pictures,
+                  hasReachedMax: hasReachedMaxPictures,
+                  controller: _picturesScrollController,
                 ),
-              ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 20, top: 24, bottom: 10),
+                  child: Text(
+                    "Latest Posts",
+                    style: GoogleFonts.poppins(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                PostList(posts: posts, hasReachedMax: hasReachedMaxPosts),
+              ],
             ),
-            PostList(posts: posts, hasReachedMax: hasReachedMaxPosts),
-          ],
+          ),
         ),
       ),
     );
