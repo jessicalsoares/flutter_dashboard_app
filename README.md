@@ -67,7 +67,7 @@ Durante o desenvolvimento, encontrei um desafio: as imagens originais da API `JS
 
 2.  **Clonar o repositório**
     ```bash
-    git clone [https://github.com/jessicalsoares/flutter_dashboard_app]
+    git clone [https://github.com/jessicalsoares/flutter_dashboard_app.git]
     cd nome-do-projeto
     ```
 
