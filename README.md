@@ -1,4 +1,5 @@
 # Flutter Take-Home: App com Autenticação e Dashboard Interativo
+![Visão Geral da Aplicação](showCase/flutter_dashboard_app.png)
 
 ## Sobre o Projeto
 
