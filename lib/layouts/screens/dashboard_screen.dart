@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -14,7 +15,6 @@ import '../widgets/dashboard_header.dart';
 import '../widgets/pictures_carousel.dart';
 import '../widgets/post_list.dart';
 
-/// Tela principal para o usuário autenticado
 class DashboardScreen extends StatefulWidget {
   final String userName;
   const DashboardScreen({super.key, required this.userName});
@@ -30,7 +30,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
-    // Carrega posts iniciais e adiciona listeners de scroll
     context.read<PostBloc>().add(FetchPosts());
     _pageScrollController.addListener(_onPageScroll);
     _picturesScrollController.addListener(_onPicturesScroll);
@@ -38,13 +37,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void dispose() {
-    // Libera controladores de scroll
     _pageScrollController.dispose();
     _picturesScrollController.dispose();
     super.dispose();
   }
 
-  /// Listener para scroll de posts
   void _onPageScroll() {
     if (!_pageScrollController.hasClients) return;
     final maxScroll = _pageScrollController.position.maxScrollExtent;
@@ -57,7 +54,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
-  /// Listener para scroll de imagens
   void _onPicturesScroll() {
     if (!_picturesScrollController.hasClients) return;
     final maxScroll = _picturesScrollController.position.maxScrollExtent;
@@ -74,7 +70,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
-        // Redireciona para login se usuário for deslogado
         if (state is AuthUnauthenticated) {
           context.go('/login');
         }
@@ -91,12 +86,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: SafeArea(
             child: Column(
               children: [
-                // Cabeçalho do dashboard
                 DashboardHeader(
                   userName: widget.userName,
                   onLogoutPressed: () => _showLogoutDialog(context),
                 ),
-                // Área principal
                 Expanded(
                   child: BlocBuilder<PostBloc, PostState>(
                     builder: (context, state) {
@@ -138,7 +131,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  /// UI quando dados foram carregados com sucesso
   Widget _buildSuccessUI(
     List<Picture> pictures,
     List<Post> posts,
@@ -149,43 +141,53 @@ class _DashboardScreenState extends State<DashboardScreen> {
       onRefresh: () async {
         context.read<PostBloc>().add(FetchPosts());
       },
-      child: SingleChildScrollView(
-        controller: _pageScrollController,
-        child: Center( 
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1200), 
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 20, top: 20, bottom: 10),
-                  child: Text(
-                    "Recent Photos",
-                    style: GoogleFonts.poppins(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+      child: ScrollConfiguration(
+        behavior: ScrollConfiguration.of(context).copyWith(
+          dragDevices: {
+            PointerDeviceKind.touch,
+            PointerDeviceKind.mouse,
+          },
+        ),
+        child: SingleChildScrollView(
+          controller: _pageScrollController,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1200),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding:
+                        const EdgeInsets.only(left: 20, top: 20, bottom: 10),
+                    child: Text(
+                      "Recent Photos",
+                      style: GoogleFonts.poppins(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
-                ),
-                PicturesCarousel(
-                  pictures: pictures,
-                  hasReachedMax: hasReachedMaxPictures,
-                  controller: _picturesScrollController,
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 20, top: 24, bottom: 10),
-                  child: Text(
-                    "Latest Posts",
-                    style: GoogleFonts.poppins(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                  PicturesCarousel(
+                    pictures: pictures,
+                    hasReachedMax: hasReachedMaxPictures,
+                    controller: _picturesScrollController,
+                  ),
+                  Padding(
+                    padding:
+                        const EdgeInsets.only(left: 20, top: 24, bottom: 10),
+                    child: Text(
+                      "Latest Posts",
+                      style: GoogleFonts.poppins(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
-                ),
-                PostList(posts: posts, hasReachedMax: hasReachedMaxPosts),
-              ],
+                  PostList(posts: posts, hasReachedMax: hasReachedMaxPosts),
+                ],
+              ),
             ),
           ),
         ),
@@ -193,7 +195,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  /// Mostra popup de confirmação de logout
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
